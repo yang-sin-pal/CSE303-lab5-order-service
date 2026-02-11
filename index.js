@@ -32,16 +32,16 @@ app.post("/", async (req, res) => {
     let product;
     try {
       //    - Use axios to GET product details
-      const reponse = await axios.get(`${productServiceUrl}/${productId}`, {
+      const response = await axios.get(`${productServiceUrl}/${productId}`, {
         timeout: 5000,
       });
-      product = reponse.data;
-    } catch (error) {
+      product = response.data;
+    } catch (err) {
       //    - Handle timeouts and errors
-      if (error.reponse && error.reponse.status === 404) {
+      if (err.response && err.response.status === 404) {
         return res.status(404).json({ error: "Product not found" });
       }
-      console.error("Product service error:", error.message);
+      console.error("Product service error:", err.message);
       return res.status(503).json({ error: "Product service unavailable" });
     }
 
