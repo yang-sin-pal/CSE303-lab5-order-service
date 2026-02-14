@@ -55,25 +55,27 @@ app.post("/", async (req, res) => {
 
     // 4. Publish order.created event to message broker:
     //    - Include order id, product details, quantity
-    await publishMessage('orders', {
-      event: 'ORDER_CREATED',
-      orderId: order.id,
-      productId: order.product_id,
-      productTitle: product.title,
-      quantity: order.quantity,
-      status: order.status,
-      createdAt: order.created_at
-    });
-    console.log(`Published ORDER_CREATED event for order ${order.id}`);
+    try {
+      await publishMessage("order.created", {
+        event: "ORDER_CREATED",
+        orderId: order.id,
+        productId: order.product_id,
+        productTitle: product.title,
+        quantity: order.quantity,
+        status: order.status,
+        createdAt: order.created_at,
+      });
+      console.log(`Published ORDER_CREATED event for order ${order.id}`);
+    } catch (err) {
+      console.error("Failed to publish ORDER_CREATED:", err.message);
+    }
 
     // 5. Return success response with order details
     res.status(201).json(order);
   } catch (error) {
-    console.error('Create order error:', error);
-    res.status(500).json({ error: 'Internal server error' });
+    console.error("Create order error:", error);
+    res.status(500).json({ error: "Internal server error" });
   }
-
-  
 });
 
 // List orders
